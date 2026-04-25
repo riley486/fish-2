@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex Angler | The Perfect Fishing App</title>
+    <style>
+        :root {
+            --bg-dark: #0a0e14;
+            --card-bg: #161b22;
+            --accent-teal: #00f2ff;
+            --accent-green: #39ff14;
+            --text-main: #e6edf3;
+            --text-dim: #8b949e;
+            --danger: #ff4b4b;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* App Header */
+        header {
+            padding: 20px;
+            background: linear-gradient(180deg, rgba(0,242,255,0.1) 0%, rgba(10,14,20,0) 100%);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.2rem;
+            letter-spacing: 1px;
+            color: var(--accent-teal);
+        }
+
+        /* Mode Switcher */
+        .mode-toggle {
+            display: flex;
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 4px;
+            border: 1px solid #30363d;
+        }
+
+        .mode-btn {
+            padding: 6px 16px;
+            border-radius: 16px;
+            font-size: 0.8rem;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            color: var(--text-dim);
+            transition: 0.3s;
+        }
+
+        .mode-btn.active {
+            background: var(--accent-teal);
+            color: var(--bg-dark);
+            font-weight: bold;
+        }
+
+        /* Main Viewport */
+        main {
+            flex: 1;
+            position: relative;
+            padding: 15px;
+            overflow-y: auto;
+        }
+
+        /* Tactical Map Placeholder */
+        .map-container {
+            width: 100%;
+            height: 250px;
+            background: #1c2128;
+            border-radius: 15px;
+            border: 1px solid #30363d;
+            position: relative;
+            overflow: hidden;
+            background-image: radial-gradient(circle at 50% 50%, #1f2937 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        .ar-overlay {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 5px 10px;
+            border-radius: 5px;
+            font-size: 0.7rem;
+            border-left: 3px solid var(--accent-teal);
+        }
+
+        /* Google Lens / Vision Section */
+        .lens-section {
+            margin-top: 20px;
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 15px;
+            border: 1px dashed var(--accent-teal);
+        }
+
+        .lens-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .camera-btn {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(90deg, #00f2ff, #0072ff);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-weight: bold;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            padding: 12px;
+            border-radius: 12px;
+            border: 1px solid #30363d;
+        }
+
+        .stat-label {
+            font-size: 0.7rem;
+            color: var(--text-dim);
+            text-transform: uppercase;
+        }
+
+        .stat-value {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--accent-green);
+        }
+
+        /* Bottom Nav */
+        nav {
+            background: #161b22;
+            padding: 15px;
+            display: flex;
+            justify-content: space-around;
+            border-top: 1px solid #30363d;
+        }
+
+        .nav-item {
+            text-align: center;
+            font-size: 0.7rem;
+            color: var(--text-dim);
+        }
+
+        .active-nav {
+            color: var(--accent-teal);
+        }
+
+        /* Mode-Specific Content */
+        .boat-only, .land-only {
+            display: none;
+        }
+
+        .mode-boat .boat-only { display: block; }
+        .mode-land .land-only { display: block; }
+
+    </style>
+</head>
+<body class="mode-land" id="appBody">
+
+    <header>
+        <div class="logo">APEX ANGLER</div>
+        <div class="mode-toggle">
+            <button class="mode-btn active" onclick="switchMode('land')">LAND</button>
+            <button class="mode-btn" onclick="switchMode('boat')">BOAT</button>
+        </div>
+    </header>
+
+    <main>
+        <div class="map-container">
+            <div class="ar-overlay">
+                <span class="land-only">📍 Public Access: 0.2mi</span>
+                <span class="boat-only">⚓ Depth: 42ft | Drift: 1.2kts</span>
+            </div>
+            <div style="position:absolute; bottom:40%; right:30%; color:var(--accent-teal); font-size: 1.5rem;">⦿</div>
+        </div>
+
+        <div class="stat-card" style="margin-top: 15px; border-left: 4px solid var(--accent-green);">
+            <div class="stat-label">Bite Probability</div>
+            <div class="stat-value" style="font-size: 2rem;">84% <span style="font-size: 0.8rem; font-weight: normal;">- High Activity</span></div>
+            <p style="font-size: 0.8rem; color: var(--text-dim); margin: 5px 0 0 0;">Pressure is dropping. Use topwater lures for the next 45 mins.</p>
+        </div>
+
+        <div class="lens-section">
+            <div class="lens-header">
+                <span style="font-size: 1.2rem;">🔍</span>
+                <div style="font-size: 0.9rem; font-weight: bold;">Smart-Scan Vision</div>
+            </div>
+            <button class="camera-btn">
+                <span>📷</span> IDENTIFY CATCH
+            </button>
+            <p style="font-size: 0.7rem; color: var(--text-dim); text-align: center; margin-top: 8px;">
+                Auto-logs species, weight, & local regs
+            </p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-label">Wind</div>
+                <div class="stat-value">8mph NW</div>
+                <div class="land-only" style="font-size: 0.6rem; color:var(--accent-teal)">Back-wind: Optimal Casting</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-label">Water Temp</div>
+                <div class="stat-value">68°F</div>
+            </div>
+            <div class="stat-card boat-only">
+                <div class="stat-label">Fuel Range</div>
+                <div class="stat-value">14.2 mi</div>
+            </div>
+            <div class="stat-card land-only">
+                <div class="stat-label">Tide State</div>
+                <div class="stat-value">Incoming</div>
+            </div>
+        </div>
+    </main>
+
+    <nav>
+        <div class="nav-item active-nav">📍 Map</div>
+        <div class="nav-item">📈 Forecast</div>
+        <div class="nav-item">📓 Log</div>
+        <div class="nav-item">🛡️ Regs</div>
+    </nav>
+
+    <script>
+        function switchMode(mode) {
+            const body = document.getElementById('appBody');
+            const btns = document.querySelectorAll('.mode-btn');
+            
+            if (mode === 'land') {
+                body.className = 'mode-land';
+                btns[0].classList.add('active');
+                btns[1].classList.remove('active');
+            } else {
+                body.className = 'mode-boat';
+                btns[1].classList.add('active');
+                btns[0].classList.remove('active');
+            }
+        }
+    </script>
+</body>
+</html>
